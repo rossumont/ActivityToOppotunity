@@ -264,6 +264,9 @@
   .pin-btn.on{background:var(--gold-bg); border-color:var(--gold);}
   .label-row{display:flex; justify-content:space-between; align-items:flex-end; gap:8px;}
   .label-row label{margin-bottom:4px;}
+  .reward-pick{display:flex; flex-direction:column; gap:6px; margin:4px 0 12px;}
+  .reward-pick label{font-size:.82rem; color:var(--ink-soft); font-weight:600;}
+  .reward-pick select{font:inherit; font-size:16px; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:var(--paper); color:var(--ink); width:100%;}
   .reward-grid{display:grid; grid-template-columns:1fr; gap:8px; margin-top:8px;}
   .reward-card{display:flex; align-items:center; gap:10px; border:1.5px solid var(--line); background:var(--card); border-radius:12px; padding:10px 12px; cursor:pointer; text-align:left; font-family:'Sarabun',sans-serif; color:var(--ink);}
   .reward-card .ic{font-size:1.5rem;}
@@ -314,11 +317,20 @@
   .nav-ic.active{background:var(--ink); border-color:var(--ink);}
   .top-right{flex-wrap:wrap; justify-content:flex-end;}
   @media (max-width:520px){ .brand .tokens{display:none;} .brand{font-size:1.05rem;} .lang-toggle button{padding:6px 9px;} }
+  @media (max-width:430px){ .brand{font-size:.95rem; line-height:1.25;} .nav-ic{width:34px; height:34px; font-size:.95rem;} a.nav-ic.hub-ic{font-size:1.15rem;} }
+  .inbox-panel{background:#ECF8F6; border:2px solid #8FD3CB; border-radius:18px; padding:14px 16px; margin-bottom:6px;}
+  .inbox-panel h3{margin:0 0 8px; font-size:1.05rem;}
+  .inbox-row{display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px dashed #B5E2DC;}
+  .inbox-row:first-of-type{border-top:0;}
+  .ib-txt{flex:1; display:flex; flex-direction:column; gap:2px; font-size:.9rem;}
+  .ib-pts{font-size:1.2rem; color:#22706A;}
+  .ib-btn{border:0; border-radius:12px; padding:9px 14px; background:#22706A; color:#fff; font-weight:700; cursor:pointer; font-family:inherit;}
+  a.nav-ic.hub-ic{display:inline-flex; align-items:center; justify-content:center; text-decoration:none; color:inherit; font-size:1.3rem;}
   .home-bar{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:56px; margin:0 0 12px; padding:12px 16px;
     border:0; border-radius:16px; background:var(--ink); color:#fff; font-family:'Sarabun',sans-serif; font-weight:700; font-size:1.15rem;
     cursor:pointer; box-shadow:0 3px 10px rgba(0,0,0,.15);}
   .home-bar:active{transform:scale(.98);}
-  .home-bottom{margin-top:8px; padding-bottom:70px;}
+  .home-bottom{margin-top:8px; padding-bottom:16px;}
   .back-link{display:inline-block; border:none; background:none; color:var(--ink-soft); font-family:'Sarabun',sans-serif; font-weight:600; font-size:.8rem; cursor:pointer; padding:0 0 8px; margin:0;}
   .banner .banner-btn{display:inline-block; margin-left:6px; border:none; background:var(--ink); color:#fff; border-radius:8px; padding:5px 10px; font-family:'Sarabun',sans-serif; font-weight:700; font-size:.78rem; cursor:pointer;}
   .rc-bar{height:6px; background:var(--line); border-radius:99px; overflow:hidden; margin-top:4px;}
@@ -357,6 +369,7 @@
   .tm-chip.on{border-color:#D9A441; color:#F2C96B;}
   .tm-custom{width:74px !important; padding:6px 8px !important; font-size:.8rem !important; border-radius:10px !important; background:transparent !important; border-color:#3A4A63 !important; color:#E6EDF6 !important;}
   .clock{position:fixed; right:12px; bottom:14px; z-index:140;}
+  body.kb-open .clock, body.kb-open .timer-pill{display:none !important;}
   .clock.open{width:min(360px, calc(100vw - 24px)); background:#0F1A2B; color:#E6EDF6; border-radius:18px; padding:12px; box-shadow:0 10px 34px rgba(0,0,0,.35);}
   .clock .ck-mini{border:none; background:#0F1A2B; color:#F4F7FB; border-radius:999px; padding:10px 14px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-weight:700; font-size:.95rem; box-shadow:0 6px 20px rgba(0,0,0,.3); cursor:pointer; min-width:48px; min-height:48px;}
   .ck-top{display:flex; gap:6px; align-items:center; margin-bottom:8px;}
@@ -370,10 +383,10 @@
   @keyframes ckpulse{50%{box-shadow:0 0 0 8px rgba(242,201,107,.45);}}
   .toast{bottom:80px !important;}
   .timer-pill{position:fixed; right:12px; bottom:76px; z-index:140; background:var(--ink); color:#fff; border:none; border-radius:999px; padding:10px 14px; font-family:'Kanit',sans-serif; font-weight:600; font-size:.85rem; box-shadow:0 6px 20px rgba(0,0,0,.25); cursor:pointer; max-width:80vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  footer{text-align:center; padding:20px 10px 4px; color:var(--ink-soft); font-size:.72rem;}
+  footer{text-align:center; padding:14px 10px 4px; color:var(--ink-soft); font-size:.72rem;}
 </style>
 </head>
-<body class="lang-en">
+<body class="lang-th">
 
 <header class="top">
   <div class="top-row">
@@ -435,8 +448,8 @@ const DEFAULT_CATS = {
   },
   intellect:{
     key:'intellect', color:'silver', icon:'📝', nameEN:'Intellect & Career', nameTH:'สติปัญญา',
-    rewardEN:'Points redeem for mindful series time, courses, IT tools. Cannot mix with Health/Housework points.',
-    rewardTH:'แลกดูซีรีส์ตั้งใจ/คอร์สพรีเมียม/อุปกรณ์ไอที ห้ามผสมกับแต้มสุขภาพ/งานบ้านเด็ดขาด',
+    rewardEN:'Points redeem for mindful series time, courses, IT tools. Includes Talking with AI: work talk earns 1 pt/min; venting and chit-chat have free minutes a day, then −1 pt/min.',
+    rewardTH:'แลกดูซีรีส์ตั้งใจ / คอร์ส / อุปกรณ์ไอที · รวมการคุยกับ AI: คุยงานได้นาทีละแต้ม คุยเรื่องตัวเอง/คุยเล่นมีเวลาฟรีต่อวัน เกินแล้วหักนาทีละแต้ม',
     activities:[
       {id:'work_normal', nameEN:'Regular workday', nameTH:'งานประจำวันปกติ', unit:'count', rate:100,
         bonus:{labelEN:'Solved a hard problem (+50)', labelTH:'แก้ปัญหายากสำเร็จ (+50)', points:50}},
@@ -448,17 +461,10 @@ const DEFAULT_CATS = {
         needsName:{enEN:'Instrument / piece', enTH:'เครื่องดนตรี/เพลงที่เรียน', phEN:'e.g. piano — Für Elise', phTH:'เช่น เปียโน — Für Elise'}},
       {id:'music_practice', nameEN:'Music practice', nameTH:'ซ้อมดนตรี', unit:'hour', rate:20,
         needsName:{enEN:'Instrument / piece', enTH:'เครื่องดนตรี/เพลงที่ซ้อม', phEN:'e.g. piano — scales', phTH:'เช่น เปียโน — สเกล'}},
-    ]
-  },
-  ai:{
-    key:'ai', color:'indigo', icon:'🤖', nameEN:'Talking with AI', nameTH:'คุยกับ AI',
-    rewardEN:'Points go into the Intellect purse. Work or important talks earn 1 pt a minute; talking about myself and chit-chat have free minutes each day — beyond that each minute costs 1 pt.',
-    rewardTH:'แต้มหมวดนี้รวมเข้ากระเป๋าสติปัญญา · คุยงาน/เรื่องสำคัญได้นาทีละแต้ม คุยเรื่องตัวเองและคุยเล่นมีเวลาฟรีต่อวัน เกินแล้วหักนาทีละแต้ม วันไหนไม่คุยเล่น เวลาฟรียกไปให้คุยเรื่องตัวเอง', payTo:'intellect',
-    activities:[
-      {id:'ai_work', nameEN:'Work or important matters', nameTH:'คุยเรื่องงาน / เรื่องสำคัญ', unit:'min', rate:1,
+      {id:'ai_work', nameEN:'Talk with AI — work or important', nameTH:'คุยกับ AI — เรื่องงาน / สำคัญ', unit:'min', rate:1, group:'คุยกับ AI', groupEN:'Talking with AI',
         needsName:{enEN:'What about?', enTH:'คุยเรื่องอะไร', phEN:'e.g. lab manual, meeting notes', phTH:'เช่น คู่มือแลป, สรุปประชุม'}},
-      {id:'ai_self', nameEN:'About myself / letting off steam', nameTH:'คุยเรื่องตัวเอง / ปรับทุกข์', unit:'min', rate:-1, freeMin:15, carryPerDay:5},
-      {id:'ai_chat', nameEN:'Chit-chat', nameTH:'คุยเล่น / เพ้อเจ้อ', unit:'min', rate:-1, freeMin:10, carryTo:'ai_self'},
+      {id:'ai_self', nameEN:'Talk with AI — about myself / venting', nameTH:'คุยกับ AI — เรื่องตัวเอง / ปรับทุกข์', unit:'min', rate:-1, freeMin:15, carryPerDay:5, group:'คุยกับ AI', groupEN:'Talking with AI'},
+      {id:'ai_chat', nameEN:'Talk with AI — chit-chat', nameTH:'คุยกับ AI — คุยเล่น / เพ้อเจ้อ', unit:'min', rate:-1, freeMin:10, carryTo:'ai_self', group:'คุยกับ AI', groupEN:'Talking with AI'},
     ]
   },
   volunteer:{
@@ -545,7 +551,15 @@ const DEFAULT_CATS = {
       {id:'nailfoot', nameEN:'🦶 Trimmed toenails', nameTH:'🦶 ตัดเล็บเท้า', unit:'count', rate:5},
     ]
   },
-  other:{
+  consistency:{
+    key:'consistency', color:'teal', icon:'🔁', nameEN:'Consistency', nameTH:'ความสม่ำเสมอ',
+    rewardEN:'Points sent from Reloop when a month (Sprint) is finished — 1 month, 2 months, 3 months. Set your own rewards for them in Settings.',
+    rewardTH:'แต้มที่ส่งมาจาก Reloop เมื่อครบเดือน (Sprint) — 1 เดือน 2 เดือน 3 เดือน ตั้งรางวัลของหมวดนี้เองได้ในหน้าตั้งค่า',
+    activities:[
+      {id:'reloop_bonus', nameEN:'Reloop month bonus', nameTH:'โบนัสครบเดือนจาก Reloop', unit:'custom', rate:1},
+    ]
+  },
+  other: {
     key:'other', color:'other', icon:'💜', nameEN:'Other', nameTH:'อื่นๆ',
     rewardEN:'A home for points that do not belong to any card — and for balances carried over from your older apps.',
     rewardTH:'ที่เก็บแต้มที่ไม่เข้าหมวดไหน และแต้มยกมาจากเว็บแอพเก่า',
@@ -567,7 +581,7 @@ const COMMON_ACTIVITIES = [
 const UNIT_LABEL = {
   min:{en:'minutes', th:'นาที'}, count:{en:'times', th:'ครั้ง'},
   baht:{en:'baht', th:'บาท'}, meal:{en:'meals', th:'มื้อ'},
-  hour:{en:'hours', th:'ชั่วโมง'}, custom:{en:'points (enter directly)', th:'แต้ม (กรอกเอง)'},
+  hour:{en:'hours', th:'ชั่วโมง'}, round:{en:'rounds', th:'รอบ'}, custom:{en:'points (enter directly)', th:'แต้ม (กรอกเอง)'},
   multi:{en:'several parts (e.g. minutes + rounds)', th:'หลายส่วน (เช่น นาที + รอบ)'}
 };
 const PER_UNIT = {
@@ -628,13 +642,15 @@ let CATS = null;
 let entries = [];
 let uid = 1;
 let currentTab = 'dashboard';
-let lang = 'en';
+let lang = 'th';
 let lastBackup = null;       // YYYY-MM-DD of last "Download All"
 let configCustom = false;    // true once Settings were changed
 let storageOK = true;
 let setPage = 'data';        // Settings sub-page: 'data' (opens first) or 'app'
-let setCat = 'dhamma';       // category shown in Settings
+let setCat = 'dhamma';
+let rewardCat = null;        // category chosen in the Rewards panel (you redeem from this card only)       // category shown in Settings
 let pendingImport = null;
+let inboxDone = [];          // ids of points received from other apps (Reloop) — never offered twice
 
 /* Google Sheet sync state */
 let syncUrl = '';            // the Apps Script web-app link (…/exec)
@@ -696,6 +712,7 @@ function applyConfig(cfg){
     const list = validItems(cfg.acts[k]);
     if(list && CATS[k] && CATS[k].activities) CATS[k].activities = list;
   });
+  _pendingAiActs = (cfg.acts && Array.isArray(cfg.acts.ai)) ? validItems(cfg.acts.ai) : null;   // old "คุยกับ AI" card is gone; keep its activities for the merge
   if(cfg.checklist) Object.keys(cfg.checklist).forEach(g=>{
     const list = validItems(cfg.checklist[g]);
     if(list && CATS.housework.checklist[g]) CATS.housework.checklist[g].items = list;
@@ -714,7 +731,12 @@ const NEW_DEFAULTS = [
   {id:'ai_chat_v2', kind:'fix'},
   {id:'ai_into_intellect', kind:'fix2'},
   {id:'r_flight', kind:'reward'},
+  {id:'consistency', kind:'cat'},
+  {id:'ai_merge', kind:'merge_ai'},
 ];
+const OLD_INTEL_TH_MARK = 'แลกดูซีรีส์ตั้งใจ/คอร์สพรีเมียม/อุปกรณ์ไอที ห้ามผสมกับแต้มสุขภาพ/งานบ้านเด็ดขาด';
+const OLD_INTEL_EN_MARK = 'Points redeem for mindful series time, courses, IT tools. Cannot mix with Health/Housework points.';
+let _didMerge = false, _pendingAiActs = null;
 function applyNewDefaults(){
   NEW_DEFAULTS.forEach(n=>{
     if(seenAdds.includes(n.id)) return;
@@ -726,8 +748,22 @@ function applyNewDefaults(){
     } else if(n.kind==='fix'){
       const c = (CATS.ai && CATS.ai.activities||[]).find(a=>a.id==='ai_chat');
       if(c && !c.carryTo && +c.freeMin===15){ c.freeMin = 10; c.carryTo = 'ai_self'; }
+    } else if(n.kind==='merge_ai'){
+      const intel = CATS.intellect;
+      if(intel){
+        intel.activities = intel.activities || [];
+        const src = (CATS.ai && CATS.ai.activities) || _pendingAiActs || [];
+        src.forEach(a=>{ if(!intel.activities.some(x=>x.id===a.id)){ if(!a.group){ a.group='คุยกับ AI'; a.groupEN='Talking with AI'; } intel.activities.push(a); } });
+        ['ai_work','ai_self','ai_chat'].forEach(id=>{ if(!intel.activities.some(x=>x.id===id)){ const d=(DEFAULT_CATS.intellect.activities||[]).find(x=>x.id===id); if(d){ const a=clone(d); if(+a.freeMin) a.since=todayStr(); intel.activities.push(a); } } });
+        if(intel.rewardTH===OLD_INTEL_TH_MARK) intel.rewardTH = DEFAULT_CATS.intellect.rewardTH;
+        if(intel.rewardEN===OLD_INTEL_EN_MARK) intel.rewardEN = DEFAULT_CATS.intellect.rewardEN;
+      }
+      entries.forEach(e=>{ if(e.cat==='ai') e.cat='intellect'; });
+      if(CATS.ai) delete CATS.ai;
+      if(_pendingAiActs){ _pendingAiActs = null; }
+      _didMerge = true;
     } else if(n.kind==='cat'){
-      if(!CATS[n.id]){ CATS[n.id] = clone(DEFAULT_CATS[n.id]); (CATS[n.id].activities||[]).forEach(a=>{ if(+a.freeMin) a.since = todayStr(); }); }
+      if(!CATS[n.id] && DEFAULT_CATS[n.id]){ CATS[n.id] = clone(DEFAULT_CATS[n.id]); (CATS[n.id].activities||[]).forEach(a=>{ if(+a.freeMin) a.since = todayStr(); }); }
     } else if(n.kind==='act'){
       const c = CATS[n.cat], d = DEFAULT_CATS[n.cat].activities.find(a=>a.id===n.id);
       if(c && d && !c.activities.some(a=>a.id===n.id)) c.activities.push(clone(d));
@@ -752,6 +788,7 @@ function applyNewDefaults(){
   const dh = CATS.dhamma;
   if(dh && dh.rewardTH==='แต้มแลกได้เฉพาะค่าคอร์สธรรมะ/คอร์สปฏิบัติธรรมเท่านั้น') dh.rewardTH = DEFAULT_CATS.dhamma.rewardTH;
   if(dh && dh.rewardEN==='Points redeem only for Dharma course fees / retreat courses.') dh.rewardEN = DEFAULT_CATS.dhamma.rewardEN;
+  if(_didMerge){ _didMerge = false; configCustom = true; try{ saveAll(); }catch(e){} }
 }
 function currentConfig(){
   const acts = {};
@@ -774,7 +811,7 @@ const STORE_KEY = 'activity_to_opportunity_v2';
 function saveAll(){
   try{
     localStorage.setItem(STORE_KEY, JSON.stringify({
-      v:2, entries, lang, lastBackup, installDate, config: configCustom ? currentConfig() : null,
+      v:2, entries, lang, lastBackup, installDate, inboxDone, config: configCustom ? currentConfig() : null,
       configUpdated, syncUrl, sheetUrl, tombs, lastSync
     }));
     storageOK = true;
@@ -786,13 +823,14 @@ function loadAll(){
     if(raw){
       const d = JSON.parse(raw);
       entries = Array.isArray(d.entries) ? d.entries : [];
-      lang = d.lang==='th' ? 'th' : 'en';
+      lang = d.lang==='en' ? 'en' : 'th';   // default Thai; existing English users keep English
       lastBackup = d.lastBackup || null;
       installDate = d.installDate || null;
       configUpdated = d.configUpdated || 0;
       syncUrl = d.syncUrl || ''; sheetUrl = d.sheetUrl || '';
       tombs = Array.isArray(d.tombs) ? d.tombs : [];
       lastSync = d.lastSync || 0;
+      inboxDone = Array.isArray(d.inboxDone) ? d.inboxDone : [];
       if(d.config){ configCustom = true; applyConfig(d.config); }
       else applyConfig(null);
     } else applyConfig(null);
@@ -823,8 +861,51 @@ function L(en,th){ return lang==='en'?en:th; }
 function buildTabs(){
   const bar = document.getElementById('tabbar');
   const items = [['dashboard','🏠','Overview','ภาพรวม'],['settings','⚙️','Settings','ตั้งค่า'],['help','❓','How to use','วิธีใช้']];
-  bar.innerHTML = items.map(([k,ic,en,th])=>`<button class="nav-ic ${currentTab===k?'active':''}" title="${L(en,th)}" aria-label="${L(en,th)}" onclick="goTab('${k}')">${ic}</button>`).join('');
+  bar.innerHTML = (hubUrl()?`<a class="nav-ic hub-ic" href="${esc(hubUrl())}" title="${L('All apps','หน้ารวม')}" aria-label="${L('All apps','หน้ารวม')}">⌂</a>`:'')
+    + items.map(([k,ic,en,th])=>`<button class="nav-ic ${currentTab===k?'active':''}" title="${L(en,th)}" aria-label="${L(en,th)}" onclick="goTab('${k}')">${ic}</button>`).join('');
 }
+/* The “All apps” page (hub.html) remembers its own address; when it exists, every app shows a ⌂ button back to it */
+function hubUrl(){ try{ const h = JSON.parse(localStorage.getItem('my_hub_v1')||'null'); return h && h.url || ''; }catch(e){ return ''; } }
+
+/* ===== Mailbox: points sent from other apps (Reloop month bonus). Other apps only drop a note here; nothing is ever deleted. ===== */
+const INBOX_KEY = 'app_points_inbox';
+function inboxAll(){ try{ const a = JSON.parse(localStorage.getItem(INBOX_KEY)||'[]'); return Array.isArray(a) ? a.filter(x=>x && x.id && +x.points) : []; }catch(e){ return []; } }
+function inboxPending(){ return inboxAll().filter(x=>!inboxDone.includes(x.id) && !entries.some(e=>e.gid===x.id)); }
+function inboxPanel(){
+  const list = inboxPending(); if(!list.length) return '';
+  return `<div class="inbox-panel wide"><h3>📬 ${T('Points waiting for you','มีแต้มรอรับ')}</h3>
+    ${list.map(x=>{ const c = CATS[x.cat] && !CATS[x.cat].hidden ? CATS[x.cat] : null;
+      return `<div class="inbox-row"><div class="ib-txt"><b>${esc(L(x.nameEN, x.nameTH))}</b><span class="muted">${esc(L(x.noteEN||'', x.noteTH||''))}</span>
+        <span class="muted">→ ${c?esc(c.icon)+' '+T(esc(c.nameEN),esc(c.nameTH)):T('choose a card','เลือกหมวด')}</span></div>
+        <b class="ib-pts">+${fmt(+x.points)}</b><button class="ib-btn" onclick="receiveInbox('${esc(x.id)}')">${T('Receive','รับแต้ม')}</button></div>`; }).join('')}</div>`;
+}
+function chooseCard(msg){
+  return new Promise(res=>{
+    const bg = document.createElement('div'); bg.className = 'modal-bg'; bg.style.zIndex = 300;
+    bg.innerHTML = `<div class="modal"><p style="margin:0 0 10px;line-height:1.55">${esc(msg)}</p>
+      <select id="cc-sel" style="width:100%">${visibleKeys().map(k=>`<option value="${k}">${esc(CATS[k].icon)} ${esc(L(CATS[k].nameEN,CATS[k].nameTH))}</option>`).join('')}</select>
+      <button class="primary ink-btn" data-v="1">${T('Put the points here','ใส่แต้มในหมวดนี้')}</button><button class="secondary" data-v="0">${T('Not now','ไว้ทีหลัง')}</button></div>`;
+    bg.addEventListener('click', ev=>{ const b = ev.target.closest('[data-v]'); if(ev.target===bg || (b && b.dataset.v==='0')){ bg.remove(); res(null); } else if(b){ const v = document.getElementById('cc-sel').value; bg.remove(); res(v); } });
+    document.body.appendChild(bg);
+  });
+}
+async function receiveInbox(id){
+  const x = inboxPending().find(i=>i.id===id); if(!x) return render(true);
+  let cat = x.cat;
+  if(!CATS[cat] || CATS[cat].hidden){
+    cat = await chooseCard(L(`The card “${x.cat}” is not in the app any more. Which card should get these ${fmt(+x.points)} points?`,
+                             `ไม่พบหมวด “${x.cat}” ในแอพแล้ว จะให้ ${fmt(+x.points)} แต้มนี้เข้าหมวดไหนคะ?`));
+    if(!cat) return;
+  }
+  const now = new Date();
+  pushEntry({cat, type:'earn', date:todayStr(), time:nowTimeStr(), activityId:x.activityId||'reloop_bonus',
+    nameEN:x.nameEN, nameTH:x.nameTH, qty:+x.qty||+x.points, unit:'custom', points:+x.points,
+    note:L(x.noteEN||'', x.noteTH||''), gid:x.id});
+  inboxDone.push(x.id);
+  render(true);
+  toast(L(`Received +${fmt(+x.points)} ✓`,`รับแต้มแล้ว +${fmt(+x.points)} ✓`));
+}
+window.addEventListener('storage', ev=>{ if(ev.key===INBOX_KEY && currentTab==='dashboard') render(true); });
 function backLink(){ return `<button class="home-bar" onclick="goTab('dashboard')">🏠 ${T('Back to home','กลับหน้าแรก')}</button>`; }
 
 /* ============== MAIN RENDER ============== */
@@ -943,6 +1024,7 @@ function renderDashboard(){
 
   return `
     ${backupBanner()}
+    ${inboxPanel()}
     <div class="grand">
       <div class="grand-main">
         <span class="g-num">${fmt(sum(catRemaining))}</span>
@@ -955,7 +1037,6 @@ function renderDashboard(){
       </div>
       <p class="grand-note">${T('1 point = 1 baht. Each card is its own purse — what it can be spent on is set in Settings → Exchange rules.','1 แต้ม = 1 บาท แต้มแต่ละหมวดแยกกระเป๋า หมวดไหนแลกอะไรได้ ตั้งได้ที่ ตั้งค่า → กฎการแลก')}</p>
     </div>
-    ${quickPanel()}
     <div class="grid-cards">${cards}</div>
     ${progressPanel()}
     ${rewardsPanel()}
@@ -1025,18 +1106,47 @@ function redeemPanel(c, ph){
     <div class="panel"><h3>${T('🎁 Redeem points','🎁 แลกแต้ม')}</h3>
       <p class="muted">${T(`This card's points are in the ${esc(w.icon)} ${esc(w.nameEN)} purse — redeem them there.`,`แต้มหมวดนี้อยู่ในกระเป๋า ${esc(w.icon)} ${esc(w.nameTH)} แลกได้ที่หมวดนั้น`)}</p>
       <button class="secondary" onclick="goTab('${walletOf(c.key)}')">${esc(w.icon)} ${T(`Go to ${esc(w.nameEN)}`,`ไปที่${esc(w.nameTH)}`)}</button></div>`; }
+  const list = rewardsForCat(c.key);
+  const costHint = r => r.mode==='amount' ? (r.per==='min' ? `${fmt(rewardRate(r))} ${L('pt/min','แต้ม/นาที')}` : L('฿ as spent','฿ ตามจริง')) : `฿${fmt(+r.cost)}`;
   return `
     <div class="panel">
       <h3>${T('🎁 Redeem points','🎁 แลกแต้ม')}</h3>
       <p class="muted">${T(`Available to redeem: <b>${fmt(catRemaining(c.key))}</b> pts`,`แลกได้อีก: <b>${fmt(catRemaining(c.key))}</b> แต้ม`)}</p>
-      <label>${T('Redeemed for (what / why)','แลกเพื่ออะไร')}</label>
-      <input type="text" id="r-desc" placeholder="${esc(ph)}">
-      <div class="row2">
-        <div><label>${T('Amount (1 pt = ฿1)','จำนวน (1 แต้ม = 1 บาท)')}</label><input type="number" id="r-points" value="0" min="0" step="any"></div>
-        <div><label>${T('Date','วันที่')}</label><input type="date" id="r-date" value="${todayStr()}"></div>
+      <label>${T('Redeem for','แลกเพื่ออะไร')}</label>
+      <select id="r-reward" onchange="onRedeemPick('${c.key}')">
+        <option value="">${L('— choose a reward —','— เลือกรางวัล —')}</option>
+        ${list.map(o=>`<option value="${o.i}">${esc(o.r.icon||'🎁')} ${esc(L(o.r.nameEN,o.r.nameTH))} · ${costHint(o.r)}</option>`).join('')}
+        <option value="custom">✏️ ${L('Other in this card (type it)','อื่นๆ ในหมวดนี้ (พิมพ์เอง)')}</option>
+      </select>
+      ${list.length?'':`<p class="muted" style="margin-top:6px">${T('This card has no rewards yet — set them in Settings → Exchange rules, or pick “Other”.','หมวดนี้ยังไม่มีรางวัล ตั้งได้ที่ ตั้งค่า → กฎการแลก หรือเลือก “อื่นๆ”')}</p>`}
+      <div id="r-custom" style="display:none">
+        <label>${T('What / why','แลกเพื่ออะไร')}</label>
+        <input type="text" id="r-desc" placeholder="${esc(ph)}">
+        <div class="row2">
+          <div><label>${T('Amount (1 pt = ฿1)','จำนวน (1 แต้ม = 1 บาท)')}</label><input type="number" id="r-points" value="0" min="0" step="any"></div>
+          <div><label>${T('Date','วันที่')}</label><input type="date" id="r-date" value="${todayStr()}"></div>
+        </div>
       </div>
-      <button class="primary ${c.color}-btn" onclick="redeemEntry('${c.key}')">${T('Redeem','แลกแต้ม')}</button>
+      <button class="primary ${c.color}-btn" onclick="redeemCardDo('${c.key}')">${T('Redeem','แลกแต้ม')}</button>
     </div>`;
+}
+function onRedeemPick(catKey){
+  const sel = document.getElementById('r-reward'), box = document.getElementById('r-custom');
+  if(box) box.style.display = (sel && sel.value==='custom') ? 'block' : 'none';
+}
+async function redeemCardDo(catKey){
+  const sel = document.getElementById('r-reward'); const v = sel ? sel.value : '';
+  if(v===''){ alert(L('Please choose a reward (or “Other”).','กรุณาเลือกรางวัล (หรือ “อื่นๆ”)')); return; }
+  if(v!=='custom'){ await redeemReward(+v, catKey); return; }   // same flow as the Rewards panel — stays within this card
+  // custom (free text) — still only deducts THIS card's points, never another card's
+  const desc = (document.getElementById('r-desc').value||'').trim();
+  const pts = parseFloat(document.getElementById('r-points').value)||0;
+  const date = document.getElementById('r-date').value || todayStr();
+  if(pts<=0){ alert(L('Enter a points amount greater than 0.','กรุณากรอกจำนวนแต้มที่มากกว่า 0')); return; }
+  if(!desc){ alert(L('Please note what these points were redeemed for.','กรุณากรอกว่าแลกแต้มไปเพื่ออะไร')); return; }
+  if(pts>catRemaining(catKey) && !await ask(L('This exceeds your remaining balance. Redeem anyway?','จำนวนนี้เกินแต้มคงเหลือ ต้องการแลกต่อไหม'))) return;
+  pushEntry({cat:catKey, date, time:nowTimeStr(), type:'redeem', activityId:'redeem', nameEN:desc, nameTH:desc, qty:pts, unit:'custom', points:pts, note:''});
+  render(true);
 }
 function historyPanel(c){
   const list = entries.filter(e=>e.cat===c.key).slice().reverse();
@@ -1353,6 +1463,38 @@ function logDeclutter(){
 /* ============== SETTINGS PAGE ============== */
 function unitOptions(sel){
   return Object.entries(UNIT_LABEL).map(([k,v])=>`<option value="${k}" ${k===sel?'selected':''}>${L(v.en,v.th)}</option>`).join('');
+}
+const UNIT_SCORE = {
+  count:{en:'Per time (one tap)',th:'ต่อครั้ง (กดครั้งเดียว)'},
+  min:{en:'Per minute',th:'ต่อนาที'},
+  hour:{en:'Per hour',th:'ต่อชั่วโมง'},
+  round:{en:'Per round',th:'ต่อรอบ'},
+  meal:{en:'Per meal',th:'ต่อมื้อ'},
+  baht:{en:'Per baht',th:'ต่อบาท'},
+  custom:{en:'Type the points when logging',th:'กรอกแต้มเองตอนบันทึก'},
+  multi:{en:'Several parts (e.g. minutes + rounds)',th:'หลายส่วน (เช่น นาที + รอบ)'}
+};
+function unitScoreOptions(sel){
+  return Object.keys(UNIT_LABEL).map(k=>`<option value="${k}" ${k===sel?'selected':''}>${L((UNIT_SCORE[k]||{}).en||k,(UNIT_SCORE[k]||{}).th||k)}</option>`).join('');
+}
+function unitRateLabel(u){ const v = UNIT_LABEL[u]||UNIT_LABEL.count; return L('Points per '+v.en,'แต้มต่อ'+v.th); }
+/* live update of the add/edit-activity dialog when the scoring type changes */
+function qaUnitChange(){
+  const u = document.getElementById('qa-unit').value;
+  const wrap = document.getElementById('qa-rate-wrap'), lab = document.getElementById('qa-rate-label'), hint = document.getElementById('qa-rate-hint');
+  const hideRate = (u==='custom' || u==='multi');
+  if(wrap) wrap.style.display = hideRate ? 'none' : '';
+  if(lab) lab.textContent = unitRateLabel(u);
+  if(hint){
+    hint.textContent = u==='custom' ? L('You type the points each time you log it.','คุณกรอกจำนวนแต้มเองทุกครั้งที่บันทึก')
+      : u==='multi' ? L('Set the parts later in Settings.','ตั้งค่าแต่ละส่วนทีหลังในหน้าตั้งค่า')
+      : L(`e.g. 1 = 1 point for every 1 ${(UNIT_LABEL[u]||UNIT_LABEL.count).en}`,`เช่น 1 = ได้ 1 แต้มทุก 1 ${(UNIT_LABEL[u]||UNIT_LABEL.count).th}`);
+  }
+}
+function qaGroupChange(){
+  const sel = document.getElementById('qa-group-sel'), nw = document.getElementById('qa-group-new-wrap');
+  if(nw) nw.style.display = (sel && sel.value==='__new__') ? '' : 'none';
+  if(sel && sel.value==='__new__'){ const i = document.getElementById('qa-group-new'); if(i) i.focus(); }
 }
 function perUnitOptions(sel){
   return `<option value="" ${!sel?'selected':''}>${L('— single tap','— กดครั้งเดียว')}</option>` +
@@ -1996,30 +2138,38 @@ function rewardRate(r){ return +r.rate>0 ? +r.rate : 1; }
 function weekStartStr(d){ const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate()-((x.getDay()+6)%7)); return ymd(x); }
 function rewardUsesThisWeek(r){ const ws = weekStartStr(new Date()); return entries.filter(e=>e.type==='redeem' && e.activityId==='reward:'+r.id && e.date>=ws).length; }
 function rewardFrom(r){ return (r.from||[]).filter(k=>CATS[k] && !CATS[k].hidden); }
+function walletKeys(){ return visibleKeys().filter(k=>!feeds(k)); }
+function rewardsForCat(k){ return REWARDS.map((r,i)=>({r,i})).filter(o=>(o.r.from||[]).includes(k)); }
+function rewardCardFor(r, i, k){
+  const amount = r.mode==='amount', rem = Math.max(0, catRemaining(k));
+  const used = rewardUsesThisWeek(r), lim = +r.perWeek||0, full = lim>0 && used>=lim;
+  const can = rem >= +r.cost;
+  const pct = amount ? 100 : (+r.cost>0 ? Math.max(0, Math.min(100, Math.round(rem/(+r.cost)*100))) : 100);
+  const rate = rewardRate(r), maxQ = Math.floor(rem/rate*100)/100;
+  const save = amount ? (r.per==='min' ? `${L('Up to','ดูได้สูงสุด')} ${fmt(maxQ)} ${L('min','นาที')}` : `${L('Up to','ใช้ได้สูงสุด')} ฿${fmt(rem)}`)
+    : can ? `✓ ${L('Ready to redeem','พร้อมแลก')}` : `${L('Saved','เก็บได้')} ${fmt(rem)} / ${fmt(+r.cost)} (${pct}%) · ${L('need','ขาดอีก')} ${fmt(+r.cost-rem)}`;
+  return `<button class="reward-card ${full||(amount&&rem<=0)?'off':''}" onclick="redeemReward(${i},'${k}')">
+    <span class="ic">${esc(r.icon||'🎁')}</span>
+    <span class="rc-main"><span class="rc-name">${esc(L(r.nameEN,r.nameTH))}</span>
+      ${amount?'':`<div class="rc-bar"><span style="width:${pct}%;${can?'':'background:var(--gold-dark)'}"></span></div>`}
+      <div class="rc-save">${save}</div>
+      ${lim?`<div class="rc-sub">${L(`${used}/${lim} this week`,`สัปดาห์นี้ ${used}/${lim}`)}</div>`:''}</span>
+    <span class="rc-cost">${amount ? (r.per==='min' ? L(`${fmt(rate)} pt/min`,`${fmt(rate)} แต้ม/นาที`) : L('฿ any','฿ ตามจริง')) : '฿'+fmt(+r.cost)}</span></button>`;
+}
 function rewardsPanel(){
   if(!REWARDS.length) return `<div class="panel"><h3>${T('🎁 Rewards','🎁 แลกรางวัล')}</h3><p class="muted">${T('No rewards yet — add them in Settings → Exchange rules.','ยังไม่มีรางวัล — เพิ่มได้ที่ ตั้งค่า → กฎการแลก')}</p></div>`;
-  const cards = REWARDS.map((r,i)=>{
-    const from = rewardFrom(r);
-    const can = from.some(k=>catRemaining(k) >= +r.cost);
-    const used = rewardUsesThisWeek(r), lim = +r.perWeek||0;
-    const full = lim>0 && used>=lim;
-    const best = from.reduce((m,k)=>Math.max(m, catRemaining(k)), 0);
-    const amount = r.mode==='amount';
-    const pct = amount ? 100 : (+r.cost>0 ? Math.max(0, Math.min(100, Math.round(best/(+r.cost)*100))) : 100);
-    const ru = rewardUnit(r), maxQ = Math.floor(Math.max(0,best)/rewardRate(r)*100)/100;
-    const save = amount ? (r.per==='min' ? `${T('Up to','ดูได้สูงสุด')} ${fmt(maxQ)} ${T('min','นาที')}` : `${T('Up to','ใช้ได้สูงสุด')} ฿${fmt(Math.max(0,best))}`)
-      : can ? `✓ ${T('Ready to redeem','พร้อมแลก')}` : `${T('Saved','เก็บได้')} ${fmt(Math.max(0,best))} / ${fmt(+r.cost)} (${pct}%) · ${T('need','ขาดอีก')} ${fmt(+r.cost-Math.max(0,best))}`;
-    return `<button class="reward-card ${full||(amount&&best<=0)?'off':''}" onclick="redeemReward(${i})">
-      <span class="ic">${esc(r.icon||'🎁')}</span>
-      <span class="rc-main"><span class="rc-name">${esc(L(r.nameEN,r.nameTH))}</span>
-        ${amount?'':`<div class="rc-bar"><span style="width:${pct}%;${can?'':'background:var(--gold-dark)'}"></span></div>`}
-        <div class="rc-save">${save}</div>
-        <div class="rc-sub">${T('Pay from','จ่ายด้วย')}: ${from.map(k=>esc(CATS[k].icon)+' '+fmt(catRemaining(k))).join(' · ') || '—'}${lim?` · ${T(`${used}/${lim} this week`,`สัปดาห์นี้ ${used}/${lim}`)}`:''}</div></span>
-      <span class="rc-cost">${amount ? (r.per==='min' ? T(`${fmt(rewardRate(r))} pt/min`,`${fmt(rewardRate(r))} แต้ม/นาที`) : T('฿ any','฿ ตามจริง')) : '฿'+fmt(+r.cost)}</span></button>`;
-  }).join('');
+  const wk = walletKeys();
+  if(!wk.length) return '';
+  if(!rewardCat || !wk.includes(rewardCat)) rewardCat = wk[0];
+  const items = REWARDS.map((r,i)=>({r,i})).filter(o=>(o.r.from||[]).includes(rewardCat));
+  const sel = `<div class="reward-pick"><label>${T('Use points from this card','ใช้แต้มจากหมวด')}</label>
+    <select onchange="rewardCat=this.value; render(true)">${wk.map(k=>`<option value="${k}" ${k===rewardCat?'selected':''}>${esc(CATS[k].icon)} ${esc(L(CATS[k].nameEN,CATS[k].nameTH))} · ${L('left','เหลือ')} ${fmt(catRemaining(k))}</option>`).join('')}</select></div>`;
+  const cards = items.length ? items.map(o=>rewardCardFor(o.r, o.i, rewardCat)).join('')
+    : `<p class="muted" style="margin-top:6px">${T('This card has no rewards to exchange for yet. Add them in Settings → Exchange rules.','หมวดนี้ยังไม่มีรางวัลให้แลก เพิ่มได้ที่ ตั้งค่า → กฎการแลก')}</p>`;
   return `<div class="panel">
     <h3>${T('🎁 Rewards','🎁 แลกรางวัล')}</h3>
-    <p class="muted">${T('1 point = 1 baht. Tap a reward and type the amount you spent. Which cards can pay, and how often, is set in Settings → Exchange rules.','1 แต้ม = 1 บาท แตะรางวัลแล้วใส่จำนวนเงินที่ใช้ หมวดไหนจ่ายได้และแลกได้บ่อยแค่ไหน ตั้งได้ที่ ตั้งค่า → กฎการแลก')}</p>
+    <p class="muted">${T('Pick a card, then a reward. 1 point = 1 baht. Each card can only be exchanged for its own rewards — set in Settings → Exchange rules.','เลือกหมวดก่อน แล้วเลือกรางวัล · 1 แต้ม = 1 บาท แต่ละหมวดแลกได้เฉพาะรางวัลของหมวดนั้น ตั้งได้ที่ ตั้งค่า → กฎการแลก')}</p>
+    ${sel}
     <div class="reward-grid">${cards}</div></div>`;
 }
 function chooseWallet(r, options){
@@ -2036,9 +2186,10 @@ function chooseWallet(r, options){
     document.body.appendChild(bg);
   });
 }
-async function redeemReward(i){
+async function redeemReward(i, forcedCat){
   const r = REWARDS[i]; if(!r) return;
-  const from = rewardFrom(r);
+  let from = rewardFrom(r);
+  if(forcedCat) from = from.filter(k=>k===forcedCat);   // category was chosen first — pay from it only
   if(!from.length){ alert(L('This reward has no card to pay from. Set it in Settings → Exchange rules.','รางวัลนี้ยังไม่ได้ตั้งว่าจ่ายด้วยหมวดไหน ตั้งได้ที่ ตั้งค่า → กฎการแลก')); return; }
   const lim = +r.perWeek||0;
   if(lim>0 && rewardUsesThisWeek(r)>=lim){ alert(L(`This reward can be used ${lim}× a week — that's done for this week.`,`รางวัลนี้แลกได้สัปดาห์ละ ${lim} ครั้ง สัปดาห์นี้ครบแล้ว`)); return; }
@@ -2058,7 +2209,7 @@ async function redeemReward(i){
   }
   const ok = from.filter(k=>catRemaining(k) >= cost);
   if(!ok.length){ alert(L(`Not enough points (needs ${fmt(cost)}).\n`,`แต้มไม่พอ (ต้องใช้ ${fmt(cost)})\n`)+from.map(k=>`${CATS[k].icon} ${L(CATS[k].nameEN,CATS[k].nameTH)}: ${fmt(catRemaining(k))}`).join('\n')); return; }
-  const k = await chooseWallet(Object.assign({}, r, {cost}), ok);
+  const k = ok.length===1 ? ok[0] : await chooseWallet(Object.assign({}, r, {cost}), ok);
   if(!k) return;
   const tEN = (r.mode==='amount' ? (r.per==='min' ? ` ${fmt(qtyR)} min` : ` ฿${fmt(cost)}`) : '') + (what ? ` — ${what}` : '');
   const tTH = (r.mode==='amount' ? (r.per==='min' ? ` ${fmt(qtyR)} นาที` : ` ฿${fmt(cost)}`) : '') + (what ? ` — ${what}` : '');
@@ -2134,8 +2285,8 @@ function renderHelp(){
       'Good things you do earn points on a card (Dharma, Intellect, Volunteer, Housework, Health, Other — or cards you add). Each card is its own purse. Spend points on rewards you set yourself.',
       'ทำสิ่งดีแล้วได้แต้มเข้าหมวด (ปฏิบัติธรรม สติปัญญา อาสา งานบ้าน สุขภาพ อื่นๆ หรือหมวดที่เพิ่มเอง) แต่ละหมวดแยกกระเป๋า แล้วเอาแต้มไปแลกรางวัลที่ตั้งไว้เอง'), true)}
     ${sec(T('🧭 Moving around','🧭 การไปหน้าต่างๆ'), T(
-      'Tap a card on the Overview to open it. The three round buttons at the top right are 🏠 Overview, ⚙️ Settings and ❓ How to use. The big <b>🏠 Back to home</b> bar at the top and bottom of every page takes you back to the first page.',
-      'แตะการ์ดหมวดในหน้าภาพรวมเพื่อเข้าหมวดนั้น ปุ่มกลม 3 ปุ่มมุมขวาบนคือ 🏠 ภาพรวม · ⚙️ ตั้งค่า · ❓ วิธีใช้ และทุกหน้ามีแถบใหญ่ <b>🏠 กลับหน้าแรก</b> ทั้งด้านบนและด้านล่าง กดแล้วกลับหน้าแรก'))}
+      'Tap a card on the Overview to open it. The three round buttons at the top right are 🏠 Overview, ⚙️ Settings and ❓ How to use. The big <b>🏠 Back to home</b> bar at the top and bottom of every page takes you back to the first page. <b>⌂</b> (when you use the All-apps page) goes back to it. <b>📬 Points waiting for you</b> on the Overview = points sent from Reloop when a month is finished; tap <b>Receive</b> and they go into <b>🔁 Consistency</b> (each one only once).',
+      'แตะการ์ดหมวดในหน้าภาพรวมเพื่อเข้าหมวดนั้น ปุ่มกลม 3 ปุ่มมุมขวาบนคือ 🏠 ภาพรวม · ⚙️ ตั้งค่า · ❓ วิธีใช้ และทุกหน้ามีแถบใหญ่ <b>🏠 กลับหน้าแรก</b> ทั้งด้านบนและด้านล่าง กดแล้วกลับหน้าแรก ปุ่ม <b>⌂</b> (เมื่อใช้ผ่านหน้ารวม) กลับไปหน้ารวมแอพ ส่วน <b>📬 มีแต้มรอรับ</b> ในหน้าภาพรวม คือแต้มที่ Reloop ส่งมาเมื่อครบเดือน กด <b>รับแต้ม</b> แต้มจะเข้าหมวด <b>🔁 ความสม่ำเสมอ</b> (รับได้รายการละครั้งเดียว)'))}
     ${sec(T('⚡ Logging fast','⚡ บันทึกให้เร็ว'), T(
       '<ol><li>Open a card, pick an activity, type the amount, tap <b>☆ Add to quick log</b>.</li><li>On the Overview, that activity is now a button — one tap logs it.</li><li><b>Done recently</b> shows your last activities; tap one to log it again today.</li><li>Logged by mistake? Tap <b>Undo</b> on the black bar at the bottom (6 seconds).</li></ol>',
       '<ol><li>เข้าหมวด เลือกกิจกรรม ใส่จำนวน แล้วกด <b>☆ ใส่ในบันทึกด่วน</b></li><li>ที่หน้าภาพรวม กิจกรรมนั้นจะเป็นปุ่ม แตะครั้งเดียวบันทึกเลย</li><li><b>ทำล่าสุด</b> แสดงกิจกรรมที่เพิ่งทำ แตะเพื่อบันทึกซ้ำวันนี้</li><li>กดผิด? กด <b>ยกเลิก</b> ที่แถบดำด้านล่าง (มีเวลา 6 วินาที)</li></ol>')+go('dashboard','Go to Overview','ไปหน้าภาพรวม'))}
@@ -2274,13 +2425,19 @@ function quickAddActivity(catKey, editId){
     <h3 style="margin:0 0 8px">${old?'✏️ '+T('Fix activity','แก้ไขกิจกรรม'):'➕ '+T('New activity','เพิ่มกิจกรรมใหม่')} — ${esc(CATS[catKey].icon)} ${T(esc(CATS[catKey].nameEN),esc(CATS[catKey].nameTH))}</h3>
     <label>${T('Name (Thai)','ชื่อกิจกรรม (ไทย)')}</label><input type="text" id="qa-th" value="${old?esc(old.nameTH):''}">
     <label>${T('Name (English, optional)','ชื่อภาษาอังกฤษ (ไม่ใส่ก็ได้)')}</label><input type="text" id="qa-en" value="${old && old.nameEN!==old.nameTH?esc(old.nameEN):''}">
-    <label>${T('Group (optional)','กลุ่ม (ไม่ใส่ก็ได้)')}</label><input type="text" id="qa-group" list="qa-groups" value="${old?esc(old.group||''):''}" placeholder="${L('e.g. Chanting','เช่น สวดมนต์')}">
-    <datalist id="qa-groups">${groups.map(g=>`<option value="${esc(g)}">`).join('')}</datalist>
-    <div class="row2">
-      <div><label>${T('Counted in','นับเป็น')}</label><select id="qa-unit">${unitOptions(old?old.unit:'count')}</select></div>
-      <div><label>${T('Points per unit','แต้มต่อหน่วย')}</label><input type="number" id="qa-rate" step="any" value="${old?(+old.rate||0):5}"></div>
-    </div>
-    <p class="muted" style="margin-top:6px">${old?T('Entries you already logged keep their name and points.','รายการที่บันทึกไปแล้วยังใช้ชื่อและแต้มเดิม'):T('Daily limits, several-part points and quick log can be set later in Settings.','เพดานต่อวัน แต้มหลายส่วน และบันทึกด่วน ตั้งเพิ่มได้ทีหลังในหน้าตั้งค่า')}</p>
+    <label>${T('Group','จัดอยู่ในกลุ่ม')}</label>
+    <select id="qa-group-sel" onchange="qaGroupChange()">
+      <option value="">${L('— no group —','— ไม่จัดกลุ่ม —')}</option>
+      ${groups.map(g=>`<option value="${esc(g)}" ${old&&old.group===g?'selected':''}>${esc(g)}</option>`).join('')}
+      <option value="__new__">${L('➕ New group…','➕ กลุ่มใหม่…')}</option>
+    </select>
+    <div id="qa-group-new-wrap" style="display:none;margin-top:6px"><input type="text" id="qa-group-new" placeholder="${L('e.g. Chanting','เช่น สวดมนต์')}"></div>
+    <label style="margin-top:10px;display:block">${T('How does it score?','ให้แต้มแบบไหน?')}</label>
+    <select id="qa-unit" onchange="qaUnitChange()">${unitScoreOptions(old?old.unit:'count')}</select>
+    <div id="qa-rate-wrap" style="margin-top:8px"><label id="qa-rate-label">${esc(unitRateLabel(old?old.unit:'count'))}</label>
+      <input type="number" id="qa-rate" step="any" value="${old?(+old.rate||0):5}"></div>
+    <p class="muted" id="qa-rate-hint" style="margin-top:6px"></p>
+    <p class="muted" style="margin-top:6px">${old?T('Entries you already logged keep their name and points.','รายการที่บันทึกไปแล้วยังใช้ชื่อและแต้มเดิม'):T('Daily limits and several-part scoring can be set later in Settings.','เพดานต่อวัน และแต้มหลายส่วน ตั้งเพิ่มได้ทีหลังในหน้าตั้งค่า')}</p>
     <button class="primary ink-btn" data-v="1">${old?T('Save','บันทึก'):T('Add','เพิ่ม')}</button>
     ${old?`<button class="primary red-btn" data-v="del">🗑 ${T('Delete this activity','ลบกิจกรรมนี้')}</button>`:''}
     <button class="secondary" data-v="0">${T('Cancel','ยกเลิก')}</button></div>`;
@@ -2302,7 +2459,8 @@ function quickAddActivity(catKey, editId){
     const unit = document.getElementById('qa-unit').value, rate = parseFloat(document.getElementById('qa-rate').value)||0;
     const a = old || {id:'u_'+Date.now().toString(36)};
     Object.assign(a, {nameEN:en, nameTH:th, unit, rate});
-    const g = document.getElementById('qa-group').value.trim();
+    const gsel = document.getElementById('qa-group-sel').value;
+    const g = gsel==='__new__' ? (document.getElementById('qa-group-new').value.trim()) : (gsel||'');
     if(g){ [a.group, a.groupEN] = matchGroup(catKey, g); } else { delete a.group; delete a.groupEN; }
     if(unit==='multi' && !a.factors) a.factors = [{th:'นาที', en:'Minutes', unit:'min', rate:rate||1, q:0}, {th:'รอบ', en:'Rounds', unit:'count', rate:5, q:0}];
     if(!old){ CATS[catKey].activities = list; list.push(a); }
@@ -2311,6 +2469,7 @@ function quickAddActivity(catKey, editId){
     toast(old ? L(`Saved “${en}”.`,`แก้ไข “${th}” แล้ว`) : L(`Added “${en}”. It's selected — fill in the amount below.`,`เพิ่ม “${th}” แล้ว เลือกไว้ให้แล้ว กรอกจำนวนด้านล่างได้เลย`));
   });
   document.body.appendChild(bg);
+  qaUnitChange();
   const inp = document.getElementById('qa-th'); inp.focus(); if(old) inp.select();
 }
 function ownBar(catKey){
@@ -2780,6 +2939,28 @@ document.addEventListener('focusout', ()=>setTimeout(()=>{
   if(pendingRender && !(a && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) softRender();
 }, 400));
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && syncUrl) syncNow(false); });
+/* Number fields: tapping a field that only holds a default (0 or 1) clears it, so typing 60 gives 60 not 060.
+   Leave it blank and it goes back to what it was. */
+function isTypingField(el){
+  if(!el) return false;
+  if(el.tagName==='TEXTAREA') return true;
+  if(el.tagName!=='INPUT') return false;
+  return ['number','text','search','tel','email'].includes(el.type);
+}
+document.addEventListener('focusin', e=>{
+  const el = e.target;
+  if(isTypingField(el)) document.body.classList.add('kb-open');  // hide the floating clock so the page stops jumping while typing
+  if(el && el.tagName==='INPUT' && el.type==='number'){
+    el.dataset._prev = el.value;
+    if(el.value==='0' || el.value==='1'){ el.value=''; }
+    else { try{ el.select(); }catch(_){ } }
+  }
+});
+document.addEventListener('focusout', e=>{
+  const el = e.target;
+  if(el && el.tagName==='INPUT' && el.type==='number' && el.value===''){ el.value = el.dataset._prev || ''; }
+  setTimeout(()=>{ if(!isTypingField(document.activeElement)) document.body.classList.remove('kb-open'); }, 60);
+});
 window.addEventListener('online', ()=>{ if(syncUrl) syncNow(false); });
 
 async function connectSheet(){
